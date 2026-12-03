@@ -11,4 +11,4 @@ This repo is for my [UC San Diego bioinformatics class](https://bioboot.github.i
 - Class 09: [Structural Bioinformatics (pt1)]()
 - Class 10: [Candy Mini-Project]()
 - Class 11: [Structural Bioinformatics (pt2 AlphaFold)]()
-- Class 12: [Transcriptomics, RNA-Seq analysis, and the Interpretation of Gene Lists]()
+- Class 12: [Transcriptomics, RNA-Seq Analysis, and the Interpretation of Gene Lists]()
