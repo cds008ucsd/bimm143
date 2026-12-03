@@ -1,0 +1,76 @@
+---
+title: "HW 6 Class 6 (R Functions)"
+author: 'Crystal Smith (TSS: 200266427)'
+date: "2026-10-19"
+output:
+  pdf_document: default
+  pdf: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# Can you improve this analysis code?
+library(bio3d)
+s1 <- read.pdb("4AKE") # kinase with drug
+s2 <- read.pdb("1AKE") # kinase no drug
+s3 <- read.pdb("1E4Y") # kinase with drug
+s1.chainA <- trim.pdb(s1, chain="A", elety="CA")
+s2.chainA <- trim.pdb(s2, chain="A", elety="CA")
+s3.chainA <- trim.pdb(s1, chain="A", elety="CA")
+s1.b <- s1.chainA$atom$b
+s2.b <- s2.chainA$atom$b
+s3.b <- s3.chainA$atom$b
+plotb3(s1.b, sse=s1.chainA, typ="l", ylab="Bfactor")
+plotb3(s2.b, sse=s2.chainA, typ="l", ylab="Bfactor")
+plotb3(s3.b, sse=s3.chainA, typ="l", ylab="Bfactor")
+```
+
+
+## Q6. How would you generalize the original code above to work with any set of input protein structures?
+
+
+Write your own function starting from the code above that analyzes protein drug
+interactions by reading in any protein PDB data and outputs a plot for the specified
+protein.
+
+
+```{r}
+#Assigns PDB ID, protein chain, and element type to pdb_id, chain=A, and elety=CA respectively
+bfactors_protein<- function(pdb_id, chain="A", elety="CA") {
+  #lapply used to run each id in PDB database when specified
+   lapply(pdb_id, function(id) {
+     #read.pdb assigned to pdb to read PDB database
+  pdb<- read.pdb(id) 
+  #trims chains and alpha carbons 
+   pdb_trimmed<- trim.pdb(pdb, chain=chain, elety=elety)
+   #filters atom and bfactor columns
+   b_factor<- pdb_trimmed$atom$b 
+   #plots bfactor using bio3d library graphing residual sum of squares in a line plot and assigning     y axis to "Bfactor" and title to PDB ID/exact ID  
+   plot_b_factors<- plotb3(b_factor, 
+                     sse=pdb_trimmed, 
+                     typ="l", 
+                     ylab="Bfactor", 
+                     main= paste("PDB ID",id))
+   }) 
+  }
+```
+
+
+```{r}
+#assigns proteins used above to a vector
+initial_proteins<- c("4AKE","1AKE","1E4Y")
+#utilizes the code modified above to find specific initial protein sequences
+bfactors_protein(initial_proteins)
+```
+
+```{r}
+#practice on random PDB IDs
+other_proteins<-c("2HBS", "1HBS","1MBN" )
+bfactors_protein(other_proteins)
+```
+
+
+ 
