@@ -13,6 +13,6 @@ This repo is for my [UC San Diego bioinformatics class](https://bioboot.github.i
   
 - Class 09: [Structural Bioinformatics (pt1)](class09/class09)
   
-- Class 10: [Candy Mini-Project](class09/class09)
+- Class 10: [Candy Mini-Project](class10/class10)
   
-- Class 11: [Structural Bioinformatics (pt2 AlphaFold)](class10/class10)
+- Class 11: [Structural Bioinformatics (pt2 AlphaFold)](class09/class09)
